@@ -130,22 +130,4 @@ public struct PostMetadata: Sendable {
         self.photos = photos
     }
 
-    /// The like count formatted with locale-appropriate grouping separators.
-    ///
-    /// Returns `nil` if the like count is unavailable.
-    public var formattedLikeCount: String? {
-        guard let count = likeCount else { return nil }
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        return formatter.string(from: NSNumber(value: count))
-    }
-
-    /// The creation date formatted as a readable string.
-    ///
-    /// Returns `nil` if the creation date is unavailable.
-    public var formattedDate: String? {
-        guard let date = createdAt else { return nil }
-        return date.formatted(date: .abbreviated, time: .shortened)
-    }
-    
 }
